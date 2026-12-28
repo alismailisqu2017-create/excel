@@ -136,6 +136,21 @@ code .r{color:var(--link);font-weight:600}code bdi{color:var(--str)}code .fx{fon
 .opts button{min-height:60px;border:2px solid var(--line);background:var(--bg);border-radius:10px;font-weight:700;direction:ltr;overflow-wrap:anywhere}
 .opts .yes{background:var(--gold);border-color:var(--gold);color:#10007c}.opts .no{opacity:.6;text-decoration:line-through}
 
+.bot{margin-top:28px}
+.botin{background:var(--panel);border-radius:14px;border-top:5px solid var(--gold);padding:22px 24px}
+.botin>p{color:var(--soft);margin-top:4px}
+#log{max-height:560px;overflow-y:auto;display:grid;gap:12px;margin-top:14px;position:relative}
+#log:empty{display:none}
+.me{justify-self:start;background:var(--navy);color:#fff;border-radius:12px 2px 12px 12px;padding:8px 16px;max-width:85%;overflow-wrap:anywhere}
+.ans{background:var(--bg);border-radius:2px 12px 12px 12px;padding:14px 18px}
+.ans h3{font-size:22px;margin-top:4px}.ans .formula{margin:8px 0 10px}.ans ul{margin:6px 0;padding-inline-start:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.chips button,.chips a{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;min-height:44px;padding:6px 14px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center}
+.chips a{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+.chips button:hover{border-color:var(--blue)}
+.ask{display:flex;gap:8px;margin-top:14px}
+.ask input{flex:1;height:52px;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:0 14px;font-size:17px}
+.ask button{flex:none;border:0;border-radius:10px;background:var(--gold);color:#10007c;font-weight:800;padding:0 24px}
 footer{background:linear-gradient(80deg,var(--navy),var(--blue));color:#fff}
 footer .wrap{display:flex;gap:24px 40px;align-items:center;padding-block:36px}
 footer .logo{height:150px;width:auto;flex:none}
@@ -147,6 +162,7 @@ footer .own p{color:#e3ebff}
 .copyr p{margin:auto}
 @media(max-width:1000px){header .wrap{flex-wrap:wrap;height:auto;gap:0;padding-top:6px}nav{width:100%;margin:0}nav a{line-height:46px;padding:0 11px}nav a:first-child{padding-right:0}.brand img{height:40px}html{scroll-padding-top:110px}}
 @media(max-width:800px){.hero .wrap{grid-template-columns:minmax(0,1fr) 210px;gap:20px}.hero figure img{width:200px}.two,.pts,.rules{grid-template-columns:minmax(0,1fr)}.tasks{columns:1}}
+@media(max-width:620px){.botin{padding:18px 14px}.ans{padding:12px}.ask button{padding:0 16px}.ask input{font-size:16px}}
 @media(max-width:430px){.formula{flex-wrap:wrap;padding:8px 12px 10px}.formula code{flex-basis:100%;font-size:15px}.formula .copy{margin-left:auto}}
 @media(max-width:620px){footer .wrap{gap:18px;align-items:start}footer .logo{height:110px}footer h2{font-size:24px}.args{font-size:15px}.args th,.args td{padding:8px 6px}.args code{font-size:13px}.hero figcaption{font-size:15px}.hero .wrap{grid-template-columns:minmax(0,1fr);gap:0}.hero .txt{padding-block:26px 8px}.hero p{font-size:17px}.hero figure{display:flex;align-items:end;padding-top:6px}.hero figure img{width:120px;margin:0;flex:none}.hero figcaption{flex:1;text-align:start;margin-bottom:14px;padding:8px 14px}.search input{height:52px;font-size:16px}h2{font-size:27px}.quiz blockquote{font-size:19px;padding:20px}.bar label{flex-basis:140px}}
 </style>
@@ -167,6 +183,14 @@ footer .own p{color:#e3ebff}
 <div class="try"><span>جرّب:</span><button type="button">الجمع بشرط</button><button type="button">أيام العمل</button><button type="button">قسط قرض</button><button type="button">XLOOKUP</button></div>
 </div>
 <figure><img src="me.webp" alt="المدرب محمد الإسماعيلي" width="759" height="1200"><figcaption>إعداد وتنفيذ<b>محمد الإسماعيلي</b></figcaption></figure>
+</div></section>
+
+<section class="wrap bot" id="bot" aria-labelledby="bott"><div class="botin">
+<h2 id="bott">مساعد إكسل</h2>
+<p>صف ما تريد فعله، أو الصق صيغة أو رسالة خطأ. يجيب المساعد من محتوى هذا المرجع، ولا يرسل أسئلتك إلى أي جهة.</p>
+<div id="log" role="log" aria-live="polite" tabindex="0" aria-label="المحادثة مع المساعد"></div>
+<div class="chips" id="sug"><button type="button">كيف أجمع المبيعات حسب القسم؟</button><button type="button">ما الفرق بين VLOOKUP و XLOOKUP؟</button><button type="button">لماذا يظهر الخطأ #N/A؟</button><button type="button">أريد حساب العمر من تاريخ الميلاد</button></div>
+<form class="ask" id="af"><input id="aqn" autocomplete="off" maxlength="400" aria-label="سؤالك للمساعد" placeholder="اكتب سؤالك هنا"><button>اسأل</button></form>
 </div></section>
 
 <div class="wrap crumb" id="crumb" hidden><a class="homeb" id="homeb" href="#functions"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.500 12 4l9 7.500M5.500 9.500V20h13V9.500M10 20v-6h4v6"/></svg>الرجوع إلى الرئيسية</a><a class="back" id="backl" href="#functions">متابعة من مكاني في القائمة</a></div>
@@ -291,7 +315,7 @@ function route(){
   const h=location.hash.slice(1)||'functions',f=bySlug.get(h),s=h.match(/^step-(\d+)$/);
   if(last==='functions')pos=route.y||0;
   const isHome=!f&&!s&&!['guide','errors','arguments','quiz'].includes(h);
-  $('hero').hidden=!isHome;$('crumb').hidden=isHome;$('backl').hidden=!f;
+  $('hero').hidden=$('bot').hidden=!isHome;$('crumb').hidden=isHome;$('backl').hidden=!f;
   if(f)detail(f);else if(s&&LESSONS[s[1]-1])lesson(s[1]-1);else if(h==='guide')guide();else if(h==='errors')errors();else if(h==='arguments')args();else if(h==='quiz')quiz();else home();
   const cur=f||isHome?'#functions':s?'#step-1':'#'+h;
   document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')===cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
@@ -308,7 +332,7 @@ $('sf').onsubmit=e=>{e.preventDefault();const r=find(st.q);if(st.q&&r[0]&&r[0].n
 $('clr').onclick=()=>{search('');qi.focus()};
 document.querySelector('.try').onclick=e=>{if(e.target.tagName==='BUTTON'){search(e.target.textContent);toList()}};
 addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();if($('hero').hidden)location.hash='functions';setTimeout(()=>{scrollTo(0,0);qi.focus();qi.select()},60)}});
-main.addEventListener('click',async e=>{
+const act=async e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.copy){const t=conv(d.copy);try{await navigator.clipboard.writeText(t);b.textContent='نُسخت'}catch{const r=document.createRange();r.selectNodeContents(b.previousElementSibling);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='حُددت'}setTimeout(()=>b.textContent='نسخ',1600)}
   else if(d.fav){b.setAttribute('aria-pressed',flip(fav,'xl-fav',d.fav));if(st.only==='fav')list();else document.querySelector('[data-only=fav]').textContent=`المفضلة (${fav.size})`}
@@ -319,7 +343,95 @@ main.addEventListener('click',async e=>{
   else if(d.only){st.only=st.only===d.only?'':d.only;st.n=60;list()}
   else if(b.id==='more'){st.n+=120;list()}
   else if(b.id==='reset'){Object.assign(st,{c:'',v:'',only:''});search('');home()}
-});
+};
+main.addEventListener('click',act);
+
+/* المساعد: قواعد وبحث داخل بيانات المرجع، دون اتصال بأي خدمة */
+const COND=/شرط|شروط|(^| )اذا |حسب|لكل |فقط|الذين|يساوي|تساوي|اكبر من|اقل من|قسم/;
+const RULE=[
+ [/(دمج|ادمج|ربط) .*(اسم|اسماء|نص|نصوص|خلايا|خليتين)/,'TEXTJOIN CONCAT CONCATENATE'],
+ [/انحراف|تشتت/,'STDEV.S STDEV.P VAR.S'],[/جذر/,'SQRT POWER'],[/ارتباط/,'CORREL PEARSON'],[/وسيط (القيم|الارقام|الرواتب|الدرجات)/,'MEDIAN AVERAGE'],
+ [/عمر|مده الخدمه|سنوات الخدمه|تاريخ الميلاد/,'DATEDIF YEARFRAC TODAY'],
+ [/ايام العمل|ايام عمل|ايام الدوام/,'NETWORKDAYS.INTL NETWORKDAYS WORKDAY.INTL'],
+ [/(عدد|كم|فرق|بين).*(يوم|ايام)|(يوم|ايام).*بين/,'DAYS DATEDIF NETWORKDAYS.INTL'],
+ [/نهايه الشهر|اخر يوم/,'EOMONTH EDATE'],
+ [/انتهاء|بعد .*(شهر|اشهر|شهور)|اضاف.*(شهر|اشهر|شهور)/,'EDATE EOMONTH'],
+ [/تاريخ اليوم|اليوم الحالي/,'TODAY NOW'],[/الوقت الحالي|الوقت الان/,'NOW TODAY'],
+ [/(استخراج|استخرج) (السنه|العام)|(السنه|العام) من/,'YEAR DATE'],[/(استخراج|استخرج|رقم) الشهر/,'MONTH TEXT'],
+ [/اسم (اليوم|الشهر)/,'TEXT WEEKDAY MONTH'],
+ [/فايده|فوايد/,'IPMT RATE CUMIPMT'],[/قسط|اقساط|قرض|تمويل/,'PMT IPMT PPMT'],
+ [/(اخف|اخفي|اخفاء|تجاهل|استبدل|بدل).*(خطا|اخطاء)/,'IFERROR IFNA ISERROR'],
+ [/(حذف|احذف|ازال|ازيل|بدون|دون|الغاء).*(تكرار|مكرر)|فريد/,'UNIQUE COUNTIFS'],
+ [/تكرار|مكرر|متكرر/,'COUNTIF COUNTIFS UNIQUE'],
+ [/عدد (الاحرف|احرف|الحروف|حروف)|طول (النص|الكلمه)/,'LEN SUBSTITUTE'],
+ [/مسافات|مسافه/,'TRIM CLEAN SUBSTITUTE'],
+ [/(جمع|اجمع|مجموع).*(ظاهر|تصفي|فلتر)/,'SUBTOTAL AGGREGATE'],
+ [/جمع|مجموع|اجمالي/,'SUM SUMIFS SUMPRODUCT','SUMIFS SUMIF SUM'],
+ [/متوسط|معدل/,'AVERAGE MEDIAN AVERAGEIFS','AVERAGEIFS AVERAGEIF AVERAGE'],
+ [/(ثاني|ثالث) (اكبر|اعلي)/,'LARGE MAX'],[/(ثاني|ثالث) (اصغر|اقل|ادني)/,'SMALL MIN'],
+ [/خلايا فارغه|الخلايا الفارغه|خليه فارغه/,'COUNTBLANK ISBLANK COUNTA'],
+ [/(^| )(اعد|عد|عدد|كم|احصي|احصاء)( |$)/,'COUNTA COUNT COUNTIFS','COUNTIFS COUNTIF COUNTA'],
+ [/(اكبر|اعلي) (قيمه|رقم|راتب|مبلغ|درجه|مبيعات)|(قيمه|رقم|راتب|درجه) (اكبر|اعلي)/,'MAX LARGE MAXIFS','MAXIFS MAX LARGE'],
+ [/(اصغر|اقل|ادني) (قيمه|رقم|راتب|مبلغ|درجه|مبيعات)|(قيمه|رقم|راتب|درجه) (اصغر|اقل)/,'MIN SMALL MINIFS','MINIFS MIN SMALL'],
+ [/(ترتيب|رتبه|مركز) (الطلاب|الموظفين|الطالب|الموظف|كل)/,'RANK.EQ SORT LARGE'],[/ترتيب|ارتب|رتب|فرز/,'SORT SORTBY RANK.EQ'],
+ [/تصفي|فلتر|استخراج السجلات/,'FILTER SORT UNIQUE'],
+ [/(فصل|افصل|تقسيم|اقسم|قسم) (الاسم|الاسماء|النص|نص|الكلمات)|الاسم الاول/,'TEXTSPLIT TEXTBEFORE LEFT'],
+[/(دمج|ادمج) .*(جدول|جداول)/,'VSTACK HSTACK'],
+ [/تقريب|اقرب/,'ROUND ROUNDUP ROUNDDOWN'],
+ [/ناجح|راسب|تصنيف|اصنف|تقدير/,'IF IFS SWITCH'],
+ [/جدول اخر|ورقه اخري|اجلب|جلب|ابحث عن|البحث عن|مطابق/,'XLOOKUP VLOOKUP INDEX'],
+ [/عشواي/,'RANDBETWEEN RAND RANDARRAY'],[/كيلو|ميل|وحدات|درجه حراره/,'CONVERT'],
+ [/توقع|تنبو/,'FORECAST.LINEAR TREND FORECAST.ETS'],[/(^| )(اذا|شرط)( |$)/,'IF IFS AND']];
+const FILL=new Set('اريد ابغي ابي احتاج ممكن كيف ان لو سمحت دالة داله الداله دوال التي الذي ما هي هو ماذا استخدم استعمل اكسل في من على علي عن الى الي هل لي اعرف يمكن يمكنني طريقه افضل هذه هذا عندي لدي احسب حساب'.split(' '));
+const ALIAS=[[/في ?لوك ?[اآ]ب|فلوكاب|فيلوكاب/,'VLOOKUP'],[/[اإ]كس ?لوك ?[اآ]ب/,'XLOOKUP'],[/[إا]ندكس/,'INDEX'],[/ماتش/,'MATCH'],[/كاونت ?[إا]ف|كونت ?[إا]ف/,'COUNTIF'],[/س[اu]?م ?[إا]ف/,'SUMIF']];
+const dist=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]};
+const near=w=>{if(w.length<4)return null;let m=null,d=3;for(const f of FN){const x=dist(w,f.n);if(x<d&&x<=(w.length>5?2:1)){d=x;m=f}}return m};
+let cur=null,alt=[];
+const bn=n=>`<bdi>${n}</bdi>`,chip=(t,q)=>`<button type="button" data-ask="${esc(q||t)}">${t}</button>`;
+const desc=f=>f.d.replace(/^مثل السابقة/,'مثل '+(FN[FN.indexOf(f)-1]||f).n);
+const card=(f,lead)=>{cur=f;return `${lead?`<p>${lead}</p>`:''}<h3>${bn(f.n)}</h3><p>${rich(desc(f),f.n)}</p><p><b>مثال:</b></p>${formula(f.e)}<p class="note">عدّل النطاقات لتناسب جدولك.${/^كل/.test(f.v)?'':' تتوفر في '+esc(f.v)+'.'}</p>`};
+const foot=(f,more)=>`<div class="chips"><a href="#${slug(f.n)}">افتح البطاقة والصورة</a>${chip('معاني الوسائط','ما وسائط '+f.n+'؟')}${(more||[]).filter(x=>x!==f).slice(0,3).map(x=>chip(bn(x.n),x.n)).join('')}</div>`;
+function checkF(q){
+  const src=q.slice(q.indexOf('=')).trim(),bare=src.replace(/"[^"]*"/g,'""'),o=(bare.match(/\(/g)||[]).length,c=(bare.match(/\)/g)||[]).length,bad=[];
+  if((src.match(/"/g)||[]).length%2)bad.push('علامة تنصيص <bdi>"</bdi> غير مغلقة.');
+  if(/[“”«»]/.test(src))bad.push('استخدم علامة التنصيص العادية <bdi>"</bdi> بدل المائلة.');
+  if(o>c)bad.push(`ينقص ${o-c===1?'قوس إغلاق واحد':'عدد '+(o-c)+' من أقواس الإغلاق'} <bdi>)</bdi>.`);if(c>o)bad.push('يوجد قوس إغلاق <bdi>)</bdi> زائد.');
+  const ns=[...new Set((bare.toUpperCase().match(/[A-Z][A-Z0-9.]*(?=\()/g)||[]))],ok=ns.map(n=>byName.get(n)).filter(Boolean);
+  ns.filter(n=>!byName.has(n)).forEach(n=>{const m=near(n);bad.push(`${bn(esc(n))} ليست في المرجع${m?`، هل تقصد ${bn(m.n)}؟`:'، راجع إملاء الاسم.'}`)});
+  if(ok[0])cur=ok[0];
+  return `${bad.length?`<p><b>وجدت ما يحتاج إلى تصحيح:</b></p><ul>${bad.map(b=>`<li>${b}</li>`).join('')}</ul>`:'<p>الأقواس وعلامات التنصيص وأسماء الدوال سليمة. لا أستطيع التحقق من صحة النطاقات والناتج، فذلك يعتمد على بياناتك.</p>'}${ok.length?`<p><b>الدوال المستخدمة:</b></p><ul>${ok.map(f=>`<li><b>${bn(f.n)}</b>: ${rich(f.d,f.n)}</li>`).join('')}</ul><div class="chips">${ok.slice(0,4).map(f=>`<a href="#${slug(f.n)}">بطاقة ${bn(f.n)}</a>`).join('')}</div>`:''}`}
+function names(q){
+  const out=[];for(const [a,n] of ALIAS)if(a.test(q))out.push(byName.get(n));
+  for(const w of q.match(/[A-Za-z][A-Za-z0-9.]*/g)||[]){const u=w.toUpperCase().replace(/\.$/,'');const f=byName.get(u);if(f&&(u.length>1||w===u)&&!out.includes(f))out.push(f)}return out.filter(Boolean)}
+function reply(q){
+  const n=norm(q).replace(/لو سمحت/g,'').replace(/[؟?!.،,]+/g,' ').replace(/\s+/g,' ').trim(),up=q.toUpperCase();
+  if(/=\s*[A-Za-z(]/.test(q)&&/\(/.test(q))return checkF(q);
+  const er=ERRORS.find(e=>up.includes(e[0]))||ERRORS.find(e=>{const k=e[0].replace(/[#!?]/g,'');return k&&/خطا|رساله|مشكله|يظهر/.test(n)&&new RegExp('(^|[^A-Z])'+k.replace('/','\\/')+'([^A-Z]|$)').test(up)});
+  if(er)return `<h3><bdi dir="ltr">${esc(er[0])}</bdi></h3><p>${rich(er[1])}</p><p><b>الحل:</b> ${rich(er[2])}</p><div class="chips"><a href="#errors">كل رسائل الخطأ</a></div>`;
+  const ar=(q.match(/[A-Za-z]+_[A-Za-z0-9_]+/)||[])[0],ad=ar&&(arg.get(ar)||arg.get(ar.toLowerCase()));
+  if(ad)return `<p>الوسيط <code>${esc(ar)}</code> معناه: <b>${rich(ad)}</b>.</p><div class="chips"><a href="#arguments">قاموس الوسائط</a></div>`;
+  let fs=names(q);
+  if(!fs.length){const w=(q.match(/[A-Za-z.]{4,}/g)||[]).map(x=>near(x.toUpperCase())).find(Boolean);if(w)return card(w,`لم أجد هذا الاسم. أقرب دالة إليه ${bn(w.n)}:`)+foot(w)}
+  if(fs.length>1){fs=fs.slice(0,3);cur=fs[0];return `<p>مقارنة سريعة:</p>${fs.map(f=>`<h3>${bn(f.n)}</h3><p>${rich(f.d,f.n)}</p><p><b>متى تستخدمها:</b> ${rich(f.u,f.n)}</p><p class="note">${esc(f.v)}</p>${formula(f.e)}`).join('')}<div class="chips">${fs.map(f=>`<a href="#${slug(f.n)}">بطاقة ${bn(f.n)}</a>`).join('')}</div>`}
+  const f1=fs[0]||(n.length<32&&/^(وسايط|معاني|الصيغه|صيغتها|مثال|مثالها|اشرح|وضح|متي)/.test(n)?cur:null);
+  if(f1){const p=/وسايط|وسيط|معاني/.test(n)&&params(f1);if(p){cur=f1;return `<p>وسائط ${bn(f1.n)}:</p>${formula(f1.s)}${p}${foot(f1)}`}
+    return card(f1)+`<p><b>متى تستخدمها:</b> ${rich(f1.u,f1.n)}</p>`+foot(f1)}
+  if(/^(السلام|سلام|مرحبا|اهلا|هلا|صباح|مساء|هاي)/.test(n)&&n.split(' ').length<5)return '<p>أهلًا بك. صف لي ما تريد فعله في إكسل بجملة قصيرة، مثل: أجمع المبيعات حسب القسم.</p>';
+  if(/^(شكرا|مشكور|يعطيك)/.test(n))return '<p>على الرحب والسعة. اسأل متى احتجت.</p>';
+  if(/من انت|ماذا تفعل|ماذا تستطيع|مساعده$|ذكاء|هل انت/.test(n))return '<p>أقترح الدالة المناسبة لمهمتك، وأقارن بين دالتين، وأشرح رسائل الخطأ، وأفحص أقواس الصيغة وأسماء دوالها. أجيب من محتوى هذا المرجع فقط، ولست نموذج ذكاء اصطناعي.</p>';
+  if(/^(غيرها|بديل|داله اخري|اقتراح اخر)/.test(n)&&alt.length){const f=alt.shift();return card(f,'خيار آخر:')+foot(f,alt)}
+  if(/نسبه|ميويه/.test(n)&&!/ربح|فايده/.test(n))return '<p>النسبة المئوية لا تحتاج إلى دالة. اقسم الجزء على الكل، ثم نسّق الخلية كنسبة مئوية <bdi>%</bdi>:</p>'+formula('=B2/C2')+'<p class="note">للنسبة من مجموع عمود ثبّت المجموع بعلامة $:</p>'+formula('=B2/SUM($B$2:$B$9)');
+  if(/ضريبه|خصم|تخفيض/.test(n)){const v=/ضريبه/.test(n);return `<p>${v?'الضريبة':'الخصم'} لا ${v?'تحتاج':'يحتاج'} إلى دالة. إذا كان المبلغ في B2 والنسبة في C2، فالقيمة هي:</p>`+formula('=B2*C2')+`<p>والمبلغ بعد ${v?'الضريبة':'الخصم'}:</p>`+formula(v?'=B2*(1+C2)':'=B2*(1-C2)')}
+  const rl=RULE.find(x=>x[0].test(n)),pick=rl?(rl[2]&&COND.test(n)?rl[2]:rl[1]).split(' ').map(x=>byName.get(x)).filter(Boolean):[];
+  const w=n.split(' ').filter(x=>x.length>1&&!FILL.has(x)),got=w.length?find(w.join(' ')):[];
+  const res=pick.length?pick:got.slice(0,4);let lead='أنسب دالة لهذه المهمة:';
+  if(!res.length)return '<p>لم أجد إجابة لهذا في المرجع. جرّب وصف المهمة بكلمات أبسط، مثل: أجمع بشرط، أو أفصل الاسم، أو اكتب اسم الدالة بالإنجليزية.</p><div class="chips"><a href="#guide">تصفح المهام الشائعة</a></div>';
+  if(!pick.length&&lead[0]==='أ')lead='أقرب دالة في المرجع لما وصفته:';
+  alt=res.slice(1);return card(res[0],lead)+foot(res[0],alt)}
+function ask(q){q=q.trim();if(!q)return;const L=$('log'),m=document.createElement('div'),a=document.createElement('div');m.className='me';m.dir='auto';m.textContent=q;a.className='ans';a.innerHTML=reply(q);L.append(m,a);while(L.children.length>40)L.firstChild.remove();$('sug').hidden=true;L.scrollTop=m.offsetTop}
+$('af').onsubmit=e=>{e.preventDefault();ask($('aqn').value);$('aqn').value=''};
+$('sug').onclick=e=>{if(e.target.tagName==='BUTTON')ask(e.target.textContent)};
+$('log').addEventListener('click',e=>{const b=e.target.closest('[data-ask]');b?ask(b.dataset.ask):act(e)});
 qi.value=st.q;route();
 }
 </script>
