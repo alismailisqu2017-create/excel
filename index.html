@@ -58,7 +58,9 @@ nav a[aria-current]{box-shadow:inset 0 -4px var(--gold);font-weight:700}
 .hero h1{color:#fff;font-size:clamp(34px,5vw,52px);line-height:1.12}
 .hero p{font-size:19px;margin-top:12px;color:#e3ebff}
 .hero figure{margin:0;padding-top:28px}
-.hero figure img{width:290px;max-height:390px;object-fit:cover;object-position:top;margin:auto}
+.hero figure{width:310px;margin-inline:auto}
+.pic{display:block;overflow:hidden;aspect-ratio:759/1120;padding-top:7%;background:linear-gradient(#5aa9ee,#1b74cf);border-radius:16px 16px 0 0}
+.pic img{width:102%;max-width:none;height:auto;margin-right:-1%}
 .hero figcaption{background:var(--gold);color:#10007c;padding:10px 16px;text-align:center;line-height:1.4;font-weight:700}
 .hero figcaption b{display:block;font-size:20px;font-weight:800}
 .search{display:flex;align-items:center;background:#fff;color:#1b1838;margin-top:24px;border-radius:10px;border:3px solid var(--gold);max-width:660px}
@@ -170,12 +172,12 @@ footer .own p{color:#e3ebff}
 .copyr{background:var(--navy);color:#fff;text-align:center;padding:14px 16px;font-size:15px}
 .copyr p{margin:auto}
 @media(max-width:1130px){header .wrap{flex-wrap:wrap;height:auto;gap:0;padding-top:6px}nav{width:100%;margin:0}nav a{line-height:46px;padding:0 11px}nav a:first-child{padding-right:0}.brand img{height:40px}html{scroll-padding-top:110px}}
-@media(max-width:800px){.hero .wrap{grid-template-columns:minmax(0,1fr) 210px;gap:20px}.hero figure img{width:200px}.two,.pts,.rules{grid-template-columns:minmax(0,1fr)}.tasks{columns:1}}
+@media(max-width:800px){.hero .wrap{grid-template-columns:minmax(0,1fr) 210px;gap:20px}.hero figure{width:210px}.two,.pts,.rules{grid-template-columns:minmax(0,1fr)}.tasks{columns:1}}
 @media(max-width:800px){.kl{grid-template-columns:minmax(0,1fr)}.kl dt{max-width:72%}.kl dd{flex:1}}
 @media(max-width:430px){.kl div{gap:10px}kbd{min-width:28px;font-size:13px;padding:2px 5px}}
 @media(max-width:620px){.botin{padding:18px 14px}.ans{padding:12px}.ask button{padding:0 16px}.ask input{font-size:16px}}
 @media(max-width:430px){.formula{flex-wrap:wrap;padding:8px 12px 10px}.formula code{flex-basis:100%;font-size:15px}.formula .copy{margin-left:auto}}
-@media(max-width:620px){footer .wrap{gap:18px;align-items:start}footer .logo{height:110px}footer h2{font-size:24px}.args{font-size:15px}.args th,.args td{padding:8px 6px}.args code{font-size:13px}.hero figcaption{font-size:15px}.hero .wrap{grid-template-columns:minmax(0,1fr);gap:0}.hero .txt{padding-block:26px 8px}.hero p{font-size:17px}.hero figure{display:flex;align-items:end;padding-top:6px}.hero figure img{width:120px;margin:0;flex:none}.hero figcaption{flex:1;text-align:start;margin-bottom:14px;padding:8px 14px}.search input{height:52px;font-size:16px}h2{font-size:27px}.quiz blockquote{font-size:19px;padding:20px}.bar label{flex-basis:140px}}
+@media(max-width:620px){footer .wrap{gap:18px;align-items:start}footer .logo{height:110px}footer h2{font-size:24px}.args{font-size:15px}.args th,.args td{padding:8px 6px}.args code{font-size:13px}.hero figcaption{font-size:15px}.hero .wrap{grid-template-columns:minmax(0,1fr);gap:0}.hero .txt{padding-block:26px 8px}.hero p{font-size:17px}.hero figure{width:auto;margin-inline:0;display:flex;align-items:end;padding-top:14px}.pic{width:138px;flex:none;border-radius:14px 14px 0 0}.hero figcaption{flex:1;text-align:start;padding:10px 14px}.search input{height:52px;font-size:16px}h2{font-size:27px}.quiz blockquote{font-size:19px;padding:20px}.bar label{flex-basis:140px}}
 </style>
 </head>
 <body>
@@ -194,7 +196,7 @@ footer .own p{color:#e3ebff}
 <div class="try"><span>جرّب:</span><button type="button">الجمع بشرط</button><button type="button">أيام العمل</button><button type="button">قسط قرض</button><button type="button">XLOOKUP</button></div>
 <a class="kb" href="#shortcuts"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5.500" width="20" height="13" rx="2.500"/><path d="M6 9.500h.01M10 9.500h.01M14 9.500h.01M18 9.500h.01M6 12.500h.01M10 12.500h.01M14 12.500h.01M18 12.500h.01M8 15.500h8"/></svg><span>اختصارات لوحة المفاتيح</span></a>
 </div>
-<figure><img src="me.webp" alt="المدرب محمد الإسماعيلي" width="759" height="1200"><figcaption>إعداد وتنفيذ<b>محمد الإسماعيلي</b></figcaption></figure>
+<figure><span class="pic"><img src="me.webp" alt="المدرب محمد الإسماعيلي" width="759" height="1200"></span><figcaption>إعداد وتنفيذ<b>محمد الإسماعيلي</b></figcaption></figure>
 </div></section>
 
 <section class="wrap bot" id="bot" aria-labelledby="bott"><div class="botin">
