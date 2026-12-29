@@ -38,6 +38,7 @@ p{margin:0;max-width:70ch}
 a{color:var(--link)}
 img{max-width:100%;height:auto;display:block}
 button,input,select{font:inherit;color:inherit}
+input{-webkit-appearance:none;appearance:none}input::-webkit-search-decoration{-webkit-appearance:none}
 button{cursor:pointer;-webkit-appearance:none;appearance:none}button,a{touch-action:manipulation}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 code{font:400 15px/1.7 "IBM Plex Mono",Consolas,"Segoe UI",Tahoma,monospace;direction:ltr;unicode-bidi:isolate}
@@ -47,6 +48,7 @@ main{padding-top:32px;padding-bottom:72px;min-height:50vh}
 header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff}
 header .wrap{display:flex;align-items:center;gap:20px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;line-height:1.2;flex:none}
+.brand span{white-space:nowrap}
 .brand img{height:50px;width:auto}
 nav{display:flex;overflow-x:auto;scrollbar-width:none;margin-right:auto}
 nav a{flex:none;color:#fff;text-decoration:none;padding:0 13px;line-height:64px;font-weight:500;border-bottom:0}
@@ -234,7 +236,7 @@ var A=Array.prototype;if(!A.flat)Object.defineProperty(A,'flat',{value:function(
 
 <script src="data.js"></script>
 <script>
-{
+(function(){
 const $=i=>document.getElementById(i),main=$('main'),qi=$('q');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v===null?d:v}catch(_){return d}};
@@ -476,7 +478,7 @@ $('af').onsubmit=e=>{e.preventDefault();ask($('aqn').value);$('aqn').value=''};
 $('sug').onclick=e=>{if(e.target.tagName==='BUTTON')ask(e.target.textContent)};
 $('log').addEventListener('click',e=>{const b=e.target.closest('[data-ask]');b?ask(b.dataset.ask):act(e)});
 qi.value=st.q;route();
-}
+})();
 </script>
 <script>
 (function(){var m=document.getElementById('main');if(m&&/جارٍ تحميل/.test(m.textContent))m.innerHTML='<h2>متصفحك قديم جدًا</h2><p>حدّث المتصفح أو افتح الرابط من متصفح آخر مثل Chrome لتعمل المنصة.</p>'})();
