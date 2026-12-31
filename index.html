@@ -49,7 +49,7 @@ header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff}
 header .wrap{display:flex;align-items:center;gap:20px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;line-height:1.2;flex:none}
 .brand img{display:block;height:46px;width:auto}
-nav{display:flex;overflow-x:auto;scrollbar-width:none;margin-right:auto}
+.navr{display:flex;align-items:center;margin-right:auto;min-width:0}nav{display:flex;overflow-x:auto;scrollbar-width:none;min-width:0}
 nav a{flex:none;color:#fff;text-decoration:none;padding:0 13px;line-height:64px;font-weight:500;border-bottom:0}
 nav a[aria-current]{box-shadow:inset 0 -4px var(--gold);font-weight:700}
 
@@ -98,7 +98,7 @@ select{display:block;width:100%;height:48px;border:1px solid var(--line);backgro
 .fnhead h1{font-size:32px;font-size:clamp(28px,6vw,48px);direction:ltr;word-break:break-word;overflow-wrap:anywhere}
 .back{display:inline-block;line-height:44px;font-weight:700}
 .crumb{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding-top:24px}.crumb+main{padding-top:22px}.crumb[hidden]+main{padding-top:32px}
-.homeb{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;background:var(--navy);color:#fff;border-radius:8px;text-decoration:none;font-weight:700}.homeb:hover{background:var(--blue)}
+nav{-webkit-overflow-scrolling:touch}.homeb{flex:none;display:inline-flex;align-items:center;gap:7px;height:40px;line-height:40px;padding:0 14px;margin-left:10px;text-decoration:none;background:var(--gold);color:#10007c;border-radius:8px;font-weight:700}@media(hover:hover){.homeb:hover{background:#ffd789}}.homeb:focus-visible{outline:3px solid #fff;outline-offset:-4px}
 .meta{color:var(--soft)}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
 .lead{font-size:21px;line-height:1.6;margin-top:14px;margin-bottom:6px}
@@ -181,7 +181,7 @@ footer .own p{color:#e3ebff}
 .soc{display:flex;flex-wrap:wrap;gap:4px 32px;margin-top:12px}.soc a{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;font-weight:700;font-size:18px}.soc a:hover{text-decoration:underline}.soc svg{color:var(--gold);flex:none}
 .copyr{background:var(--navy);color:#fff;text-align:center;padding:14px 16px;font-size:15px}
 .copyr p{margin:auto}
-@media(max-width:1130px){header .wrap{flex-wrap:wrap;height:auto;gap:0;padding-top:6px}nav{width:100%;margin:0}nav a{line-height:46px;padding:0 11px}nav a:first-child{padding-right:0}.brand img{height:40px}html{scroll-padding-top:110px}}
+@media(max-width:1160px){header .wrap{flex-wrap:wrap;height:auto;gap:0;padding-top:6px}.navr{width:100%;margin:6px 0 4px}nav{flex:1 1 0}nav a{line-height:46px;padding:0 11px}.homeb{height:42px;line-height:42px;padding:0 12px}.brand img{height:40px}html{scroll-padding-top:120px}}
 @media(max-width:800px){.hero .wrap{grid-template-columns:minmax(0,1fr) 210px;gap:20px}.hero figure{width:210px}.two,.pts,.rules{grid-template-columns:minmax(0,1fr)}.tasks{columns:1}}
 @media(max-width:800px){.kl{grid-template-columns:minmax(0,1fr)}.kl dt{max-width:72%}.kl dd{flex:1}}
 @media(max-width:430px){.kl div{gap:10px}kbd{min-width:28px;font-size:13px;padding:2px 5px}}
@@ -189,7 +189,7 @@ footer .own p{color:#e3ebff}
 @media(max-width:430px){.formula{flex-wrap:wrap;padding:8px 12px 10px}.formula code{flex-basis:100%;font-size:15px}.formula .copy{margin-left:auto}}
 @media(max-width:620px){footer .wrap{gap:18px;align-items:flex-start}footer .logo{height:110px}footer h2{font-size:24px}.args{font-size:15px}.args th,.args td{padding:8px 6px}.args code{font-size:13px}.hero figcaption{font-size:15px}.hero .wrap{grid-template-columns:minmax(0,1fr);gap:0}.hero .txt{padding-top:26px;padding-bottom:8px}.hero p{font-size:17px}.hero figure{width:auto;margin-left:0;margin-right:0;display:flex;align-items:flex-end;padding-top:14px}.pic{width:138px;flex:none;border-radius:14px 14px 0 0}.hero figcaption{flex:1;text-align:start;padding:10px 14px}.search input{height:52px;font-size:16px}h2{font-size:27px}.quiz blockquote{font-size:19px;padding:20px}.bar label{flex-basis:140px}}
 /* متصفحات قديمة لا تدعم gap مع flex */
-.nogap .homeb svg,.nogap .kn svg,.nogap .kb svg,.nogap .soc svg{margin-left:10px}
+.nogap .homeb svg,.nogap .kn svg{margin-left:7px}.nogap .kb svg,.nogap .soc svg{margin-left:10px}
 .nogap .try>*{margin-left:18px}.nogap .lnav a{margin-left:6px}.nogap .ask input{margin-left:8px}
 .nogap .bar>*,.nogap .kbar>*{margin:0 0 12px 12px}.nogap .acts>*,.nogap .chips>*{margin:0 0 8px 8px}
 .nogap .count>*,.nogap .crumb>*,.nogap .fnhead>*{margin:0 0 6px 18px}
@@ -206,7 +206,7 @@ var A=Array.prototype;if(!A.flat)Object.defineProperty(A,'flat',{value:function(
 <body>
 <header><div class="wrap">
 <a class="brand" href="#functions"><img src="brand.svg" alt="المرجع الشامل لدوال Excel" width="1057" height="264"></a>
-<nav aria-label="أقسام المنصة"><a href="#functions">الدوال</a><a href="#step-1">الدروس</a><a class="kn" href="#shortcuts"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5.500" width="20" height="13" rx="2.500"/><path d="M6 9.500h.01M10 9.500h.01M14 9.500h.01M18 9.500h.01M6 12.500h.01M10 12.500h.01M14 12.500h.01M18 12.500h.01M8 15.500h8"/></svg>الاختصارات</a><a href="#guide">أي دالة أختار؟</a><a href="#errors">رسائل الخطأ</a><a href="#arguments">الوسائط</a><a href="#quiz">اختبر نفسك</a></nav>
+<div class="navr"><a class="homeb" id="homeb" href="#functions" aria-label="الرجوع إلى الرئيسية"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.500 12 4l9 7.500M5.500 9.500V20h13V9.500M10 20v-6h4v6"/></svg>الرئيسية</a><nav aria-label="أقسام المنصة"><a href="#functions">الدوال</a><a href="#step-1">الدروس</a><a class="kn" href="#shortcuts"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5.500" width="20" height="13" rx="2.500"/><path d="M6 9.500h.01M10 9.500h.01M14 9.500h.01M18 9.500h.01M6 12.500h.01M10 12.500h.01M14 12.500h.01M18 12.500h.01M8 15.500h8"/></svg>الاختصارات</a><a href="#guide">أي دالة أختار؟</a><a href="#errors">رسائل الخطأ</a><a href="#arguments">الوسائط</a><a href="#quiz">اختبر نفسك</a></nav></div>
 </div></header>
 
 <section class="hero" id="hero">
@@ -232,7 +232,7 @@ var A=Array.prototype;if(!A.flat)Object.defineProperty(A,'flat',{value:function(
 <form class="ask" id="af"><input id="aqn" autocomplete="off" maxlength="400" aria-label="سؤالك للمساعد" placeholder="اكتب سؤالك هنا"><button>اسأل</button></form>
 </div></section>
 
-<div class="wrap crumb" id="crumb" hidden><a class="homeb" id="homeb" href="#functions"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.500 12 4l9 7.500M5.500 9.500V20h13V9.500M10 20v-6h4v6"/></svg>الرجوع إلى الرئيسية</a><a class="back" id="backl" href="#functions">متابعة من مكاني في القائمة</a></div>
+<div class="wrap crumb" id="crumb" hidden><a class="back" id="backl" href="#functions">متابعة من مكاني في القائمة</a></div>
 
 <main class="wrap" id="main" tabindex="-1" style="outline:0"><p>جارٍ تحميل الدوال…</p></main>
 
@@ -397,15 +397,16 @@ function route(){
   const h=location.hash.slice(1)||'functions',f=bySlug.get(h),s=h.match(/^step-(\d+)$/);
   if(last==='functions')pos=route.y||0;
   const isHome=!f&&!s&&!['guide','errors','arguments','quiz','shortcuts','data-studio'].includes(h);gOn=false;document.body.classList.toggle('gvon',h==='data-studio');
-  $('hero').hidden=$('bot').hidden=!isHome;$('crumb').hidden=isHome;$('backl').hidden=!f;
+  $('hero').hidden=$('bot').hidden=!isHome;$('crumb').hidden=!f;
   if(f)detail(f);else if(s&&LESSONS[s[1]-1])lesson(s[1]-1);else if(h==='guide')guide();else if(h==='errors')errors();else if(h==='arguments')args();else if(h==='quiz')quiz();else if(h==='shortcuts')shortcuts();else if(h==='data-studio')studio();else home();
   const cur=f||isHome?'#functions':s?'#step-1':'#'+h;
-  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')===cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.querySelectorAll('nav a:not(.homeb)').forEach(a=>a.getAttribute('href')===cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  const nv=document.querySelector('nav'),na=nv.querySelector('[aria-current]');if(na){const a=na.getBoundingClientRect(),b=nv.getBoundingClientRect();if(a.right>b.right)nv.scrollLeft+=a.right-b.right;else if(a.left<b.left)nv.scrollLeft+=a.left-b.left}
   document.title=(f?f.n+' | ':h==='data-studio'?'دليل Google Data Studio | ':'')+'المرجع الشامل لدوال إكسل';
   if(last)scrollTo(0,isHome?pos:0);last=isHome?'functions':h}
 addEventListener('scroll',()=>{if(last==='functions'&&!$('hero').hidden)route.y=scrollY},{passive:true});
 addEventListener('hashchange',route);
-$('homeb').onclick=()=>{pos=0};
+$('homeb').onclick=()=>{pos=0;if(last==='functions')scrollTo(0,0)};
 const flip=(set,key,v)=>{set.has(v)?set.delete(v):set.add(v);save(key,[...set]);return set.has(v)};
 function search(v){st.q=v;st.n=60;st.only='';qi.value=v;list()}
 const toList=()=>{const y=$('main').getBoundingClientRect().top+scrollY-110;if('scrollBehavior' in document.documentElement.style&&!matchMedia('(prefers-reduced-motion:reduce)').matches)scrollTo({top:y,behavior:'smooth'});else scrollTo(0,y)};
